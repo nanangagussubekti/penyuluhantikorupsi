@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apa Rugiku? Biaya Sosial Korupsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2340;--navy2:#16406b;--gold:#f2b705;--red:#b3261e;--green:#1f7a5a;--paper:#f6f4ee;--ink:#16202c;--muted:#566272;--line:#e0dccf;
+--head:'Fraunces',Georgia,serif;--body:'Plus Jakarta Sans','Segoe UI',Tahoma,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--navy);font-family:var(--body);color:var(--ink);-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;background:var(--paper);opacity:0;visibility:hidden;transform:translateX(3%);transition:opacity .45s,transform .45s,visibility .45s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-3%)}
+.slide.dark{color:#fff;background:radial-gradient(900px 520px at 90% 10%,rgba(42,107,168,.5),transparent 60%),linear-gradient(160deg,#091b33,var(--navy) 55%,var(--navy2))}
+.tag{position:absolute;top:max(18px,env(safe-area-inset-top));left:6vw;display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.dark .tag{color:#b9c9dd}
+.tag i{width:22px;height:14px;border-radius:2px;background:linear-gradient(#d52b1e 50%,#fff 50%);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.frame{position:absolute;top:56px;bottom:84px;left:6vw;right:6vw;display:flex;align-items:center;justify-content:center;overflow-y:auto}
+.inner{width:100%;max-width:1100px;font-size:22px;line-height:1.55;margin:auto}
+h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.01em}
+h1{font-size:2.5em;font-weight:800}
+h1.sec{font-size:2.1em;margin-bottom:.5em}
+h2{font-size:1.75em;font-weight:700;color:var(--navy);margin-bottom:.55em;display:flex;gap:.5em;align-items:baseline}
+.dark h2{color:#fff}
+.no{font-family:var(--head);color:var(--navy);background:var(--gold);min-width:1.6em;height:1.6em;border-radius:.45em;display:inline-grid;place-items:center;font-size:.75em;flex-shrink:0;transform:translateY(-.1em)}
+.kick{color:var(--gold);font-weight:700;font-size:.9em;margin-bottom:.8em}
+.lead{font-size:1.08em;color:var(--muted);margin-bottom:.9em}
+.dark .lead{color:#dbe6f3;border-left:4px solid var(--gold);padding-left:.9em}
+.dark p{color:#c9d8ea;margin-bottom:.8em}
+.hint{font-size:.8em;margin-top:2em}
+.cover .inner{max-width:900px;position:relative}
+.cover h1{margin-bottom:.5em}
+.ghost{position:absolute;right:-.1em;top:-.55em;z-index:-1;font-family:var(--head);font-weight:800;font-size:22em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(242,183,5,.28);pointer-events:none}
+.cover .frame{overflow:hidden}
+.agenda{list-style:none;counter-reset:a;display:grid;gap:.6em}
+.agenda li{counter-increment:a;display:flex;gap:.9em;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7em 1em;font-weight:600;color:var(--navy)}
+.agenda li::before{content:counter(a);font-family:var(--head);font-weight:800;background:var(--navy);color:var(--gold);width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.quote blockquote{font-family:var(--head);font-size:1.25em;line-height:1.6;color:var(--navy);border-left:6px solid var(--gold);padding:.3em 0 .3em 1em}
+.grid{display:grid;gap:14px}
+.n2{grid-template-columns:repeat(2,1fr)}.n3{grid-template-columns:repeat(3,1fr)}.n4{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:6px 18px 18px 18px;padding:1em 1.1em;font-size:.92em}
+.card.bad{border-top-color:var(--red)}.card.sol{border-top-color:var(--green)}
+.card h3{font-family:var(--head);font-size:1.08em;color:var(--navy);margin-bottom:.35em;line-height:1.3}
+.card.bad h3{color:var(--red)}.card.sol h3{color:var(--green)}
+.card p{color:#2c3744}
+.big{font-family:var(--head);font-weight:800;font-size:2em;line-height:1;color:var(--gold);display:block;margin-bottom:.15em}
+.kids{margin-top:.8em}.kids .card{font-size:.95em;background:var(--paper)}
+.pts{list-style:none;display:grid;gap:.7em}
+.pts li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px 14px 14px 6px;padding:.8em 1.1em}
+.kes .lead{font-size:1.12em}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px max(5vw,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));z-index:5}
+.prog{flex:1;height:6px;border-radius:6px;background:rgba(120,130,150,.35);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.cnt{font-size:.85rem;font-weight:700;min-width:4.5em;text-align:center;color:#fff;mix-blend-mode:difference}
+.nb{width:46px;height:46px;border-radius:12px;border:none;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 0 0 2px rgba(242,183,5,.7)}
+.nb:hover{background:var(--navy2)}.nb:disabled{opacity:.35;cursor:default}
+@media (max-width:820px){.n3,.n2,.n4{grid-template-columns:1fr}.ghost{font-size:14em}.tag{left:5vw}.frame{left:5vw;right:5vw}}
+@media (max-height:520px){.frame{top:44px;bottom:70px}.nb{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide{isolation:isolate}
+.inner{position:relative}
+.card.t-g{border-top-color:#c0392b}.t-g h3{color:#c0392b}
+.card.t-n{border-top-color:#d99a00}.t-n h3{color:#a86f00}
+.card.t-o{border-top-color:#2a6ba8}.t-o h3{color:#1e4b7a}
+.card.t-e{border-top-color:#1f7a5a}.t-e h3{color:#1f7a5a}
+.card{font-size:.95em}.xl .card,.grid.xl>.card{font-size:1.12em;padding:1.3em 1.4em}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:.3em 0 .8em}
+.photos img{width:100%;height:min(24vh,230px);object-fit:cover;border-radius:12px;background:#1d3b5f;border:2px solid rgba(255,255,255,.15)}
+.photo1 .lead{font-size:1.15em}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.figs figure{background:#fff;border:1px solid var(--line);border-radius:6px 16px 16px 16px;overflow:hidden}
+.figs img{width:100%;height:min(26vh,240px);object-fit:cover;display:block;background:#dfe6ee}
+.figs figcaption{padding:.7em .9em;font-size:.88em;color:#2c3744;line-height:1.5}
+.mandat{padding:1.1em 1.4em;background:var(--navy);color:#fff;border-radius:16px;border-left:6px solid var(--gold);font-family:var(--head);font-size:1.4em;font-weight:700;line-height:1.35}
+@media (max-width:820px){.photos{grid-template-columns:repeat(2,1fr)}.photos img{height:13vh}.figs{grid-template-columns:repeat(2,1fr)}.figs img{height:14vh}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide dark photo1"><div class="tag"><i></i>Penyuluhan Antikorupsi</div><div class="frame"><div class="inner"><h1 class="sec">APA RUGIKU?</h1><div class="photos"><img src="https://i.postimg.cc/NGV3PTK0/jalan-rusak.jpg" alt="Jalan rusak" loading="lazy" referrerpolicy="no-referrer"><img src="https://i.postimg.cc/QdbsPCGC/sekolah-rusak.jpg" alt="Sekolah rusak" loading="lazy" referrerpolicy="no-referrer"><img src="https://i.postimg.cc/KYwWshzx/rusak-alam.jpg" alt="Kerusakan alam" loading="lazy" referrerpolicy="no-referrer"><img src="https://i.postimg.cc/JzhdrzHn/antian-rs.jpg" alt="Antrean di rumah sakit" loading="lazy" referrerpolicy="no-referrer"><img src="https://i.postimg.cc/Xq3QTj0V/ukt-mahal.jpg" alt="UKT mahal" loading="lazy" referrerpolicy="no-referrer"><img src="https://i.postimg.cc/Qxf0yZYG/sulit-kerja.jpg" alt="Sulit mencari kerja" loading="lazy" referrerpolicy="no-referrer"></div><p class="lead">Menurut kalian, apa hubungan hal hal diatas dengan korupsi?</p></div></div></section>
+<section class="slide dark intro"><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h1 class="sec">BIAYA SOSIAL KORUPSI?</h1><p class="lead">Biaya sosial korupsi adalah dampak kerugian luas yang harus ditanggung masyarakat akibat berkurangnya kualitas dan ketersediaan layanan publik, melampaui nilai uang negara yang dicuri secara langsung. Ketika anggaran pembangunan dikorupsi, rantai dampak negatif langsung dirasakan dalam kehidupan sehari-hari.</p></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>INFRATUKTUR DAN LINGKUNGAN</h2><div class="grid n2 xl"><div class="card t-n"><h3>Fasilitas Umum / Jalan rusak / Jembatan Rusak, dll</h3><p>Korupsi pada proyek infrastruktur menyebabkan pengurangan kualitas bahan bangunan (seperti aspal atau beton) dan ketebalan jalan agar kontraktor atau oknum pejabat mendapat untung lebih. Akibatnya, jalan cepat berlubang, menghambat distribusi logistik, memicu kecelakaan lalu lintas, dan memaksa masyarakat mengeluarkan biaya ekstra untuk perbaikan kendaraan belum lagi jika itu menyebabkan korban jiwa.</p></div><div class="card t-e"><h3>Kerusakan ekosistem alam</h3><p>Suap dalam penerbitan izin tambang, pembalakan liar, atau alih fungsi lahan, membuat perusahaan mengabaikan analisis dampak lingkungan (AMDAL). Ekosistem menjadi rusak, memicu bencana ekologis seperti banjir dan tanah longsor, serta hilangnya mata pencaharian masyarakat atau petani lokal.</p></div></div></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>PENDIDIKAN DAN KESEHATAN</h2><div class="grid n3"><div class="card t-o"><h3>Sekolah rusak / Sarana Pendidikan Tidak Memadai</h3><p>Anggaran rehabilitasi gedung sekolah atau dana pendidikan yang dipotong untuk keuntungan pihak tertentu, membuat ruang kelas tetap rapuh, atap bocor, dan fasilitas belajar minim. Siswa terpaksa belajar dalam kondisi tidak aman dan tidak nyaman, yang berujung pada rendahnya kualitas sumber daya manusia.</p></div><div class="card t-n"><h3>UKT mahal</h3><p>Penyelewengan dana hibah pendidikan tinggi, pengadaan barang/jasa kampus yang di-mark-up, atau tata kelola anggaran yang tidak transparan membebani operasional perguruan tinggi. Untuk menutupi defisit biaya operasional tersebut, beban finansial sering kali dialihkan kepada mahasiswa melalui kenaikan Uang Kuliah Tunggal (UKT).</p></div><div class="card t-g"><h3>Pelayanan di rumah sakit</h3><p>Korupsi pada pengadaan alat kesehatan, obat-obatan, maupun klaim asuransi kesehatan publik menyebabkan fasilitas medis tidak memadai dan stok obat sering kosong. Pasien harus menghadapi antrean panjang, peralatan yang tidak berfungsi optimal, hingga risiko keselamatan nyawa akibat penanganan yang terlambat.</p></div></div></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>EKONOMI DAN KETENAGAKERJAAN</h2><div class="grid xl"><div class="card t-o"><h3>Sulitnya mencari pekerjaan</h3><p>Korupsi menciptakan ekonomi biaya tinggi karena investor harus membayar berbagai pungutan liar dan suap perizinan untuk membuka usaha. Akibatnya, banyak investor mengurungkan niat berinvestasi, lapangan kerja baru gagal tercipta, dan rekrutmen yang ada sering kali tertutup oleh praktik nepotisme atau suap.</p></div></div></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>JANGAN NORMALISASI KORUPSI</h2><p class="lead">Korupsi kecil ada disekitar kita</p><div class="figs"><figure><img src="https://i.postimg.cc/CMQ4GsRp/menyontek.jpg" alt="Menyontek" loading="lazy" referrerpolicy="no-referrer"><figcaption>Ini adalah akar dari manipulasi data dan ketidakjujuran</figcaption></figure><figure><img src="https://i.postimg.cc/pV4SBFrH/titip-absensi.jpg" alt="Titip absensi" loading="lazy" referrerpolicy="no-referrer"><figcaption>Bentuk awal dari penyalahgunaan wewenang dan manipulasi kehadiran demi keuntungan pribadi.</figcaption></figure><figure><img src="https://i.postimg.cc/VsrG5kRB/ambil-uang.jpg" alt="Memanipulasi nota pengeluaran" loading="lazy" referrerpolicy="no-referrer"><figcaption>Memanipulasi nota pengeluaran acara OSIS atau BEM adalah simulasi nyata dari penggelembungan anggaran (mark-up).</figcaption></figure><figure><img src="https://i.postimg.cc/nLWKtq6J/suap.jpg" alt="Membayar oknum saat ditilang" loading="lazy" referrerpolicy="no-referrer"><figcaption>Membayar oknum saat ditilang karena tidak punya SIM atau melanggar lalu lintas mengajarkan bahwa hukum bisa dibeli.</figcaption></figure></div></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>YANG DICURI BUKAN UANG NEGARA</h2><div class="mandat"><p>Yang dicuri kan uang negara, bukan uang saya! apakah pernyataan ini benar?</p></div><div class="grid n3" style="margin-top:14px"><div class="card t-g"><h3>Kalian adalah pembayar pajak masa depan</h3><p>Saat kalian mulai bekerja dan membeli barang (kena PPN) atau mendapat gaji (kena PPh), maka uang kalianlah yang dikumpulkan negara dan lalu dicuri oleh mereka (koruptor).</p></div><div class="card t-o"><h3>Menghancurkan sistem meritokrasi</h3><p>Dalam dunia penuh korupsi, orang yang pintar dan bekerja keras akan kalah dengan orang yang punya "orang dalam" atau uang suap. Ini membuat usaha mereka belajar mati-matian menjadi sia-sia.</p></div><div class="card t-n"><h3>Beban utang lintas generasi</h3><p>Ketika anggaran negara bocor karena korupsi, negara terpaksa berutang untuk membangun fasilitas. Utang ini beserta bunganya harus dibayar oleh generasi muda saat mereka dewasa nanti.</p></div></div></div></div></section>
+<section class="slide "><div class="tag"><i></i>Biaya Sosial Korupsi</div><div class="frame"><div class="inner"><h2>PERAN KONKRIT YANG BISA DILAKUKAN</h2><p class="lead">Jangan kalian berhenti pada rasa pesimis atau marah, lakukan hal hal ini</p><div class="grid n3"><div class="card t-e"><h3>Berani menolak dan tidak ikut-ikutan</h3><p>Membangun integritas dimulai dari sekarang, dengan 9 Pilar Integritas JUMAT BERSEPEDA KK</p></div><div class="card t-e"><h3>Kritis terhadap kebijakan publik</h3><p>Mengawal transparansi anggaran pemerintah dengan menggunakan hak akses informasi publik.</p></div><div class="card t-e"><h3>Memanfaatkan media sosial untuk edukasi</h3><p>Menggunakan platform digital untuk menyuarakan isu integritas dan mengawasi layanan publik di sekitar kita.</p></div></div></div></div></section>
+</main>
+<nav class="bar" aria-label="Navigasi slide">
+  <button class="nb" id="prev" aria-label="Slide sebelumnya">&#8592;</button>
+  <div class="prog"><b id="pb"></b></div>
+  <span class="cnt" id="cnt"></span>
+  <button class="nb" id="fs" aria-label="Layar penuh">&#9974;</button>
+  <button class="nb" id="next" aria-label="Slide berikutnya">&#8594;</button>
+</nav>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function fit(s){const f=s.querySelector('.frame'),n=s.querySelector('.inner');let z=Math.max(14,Math.min(26,innerWidth/58));if(innerHeight<520)z=Math.min(z,innerHeight/22);n.style.fontSize=z+'px';while(n.offsetHeight>f.clientHeight&&z>11){z-=.5;n.style.fontSize=z+'px'}}
+function fitAll(){S.forEach(fit)}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('past',j<i)});
+ document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('pb').style.width=((i+1)/S.length*100)+'%';
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===S.length-1;
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F')document.getElementById('fs').click()});
+let x0=null;
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+addEventListener('resize',fitAll);
+fitAll();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitAll);
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
