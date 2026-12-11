@@ -11,6 +11,7 @@
   :root {
     --bg: #09090b; --card: rgba(255,255,255,.035); --bd: rgba(255,255,255,.09);
     --red: #ef4444; --glow: rgba(239,68,68,.4); --gold: #f59e0b; --tx: #fafafa; --mu: #a1a1aa;
+    --blue: #3b82f6; --green: #10b981;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -59,6 +60,61 @@
 
   /* Iframe yang muncul setelah video diklik */
   .video-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; z-index: 10; }
+
+  /* === Kartu Berita (Link Eksternal) === */
+  .news-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(59,130,246,.12), rgba(16,185,129,.08));
+    border: 1px solid rgba(59,130,246,.3);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    cursor: pointer;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(59,130,246,.5);
+    border-color: var(--blue);
+  }
+  .news-card .news-icon {
+    font-size: 2.6rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 12px rgba(59,130,246,.5));
+  }
+  .news-card .news-source {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .news-card .news-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-card .news-cta {
+    margin-top: 14px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
   /* === BAGIAN BARU: Info Overlay (Judul, Tempat, Waktu) === */
   .media-info {
@@ -132,7 +188,7 @@
   <header class="hero">
     <div class="badge">📸 Galeri Kegiatan</div>
     <h1>Portofolio <span class="hl">Penyuluhan</span></h1>
-    <p>Dokumentasi foto dan video kegiatan penyuluhan anti korupsi di lapangan.</p>
+    <p>Dokumentasi foto, video, dan tautan berita kegiatan penyuluhan anti korupsi di lapangan.</p>
   </header>
 
   <!-- Filter Tabs -->
@@ -140,6 +196,7 @@
     <button class="tab active" data-filter="all">Semua Media</button>
     <button class="tab" data-filter="video">Video YouTube</button>
     <button class="tab" data-filter="foto">Foto Kegiatan</button>
+    <button class="tab" data-filter="berita">Tautan Berita</button>
   </div>
 
   <!-- Grid Portofolio -->
@@ -163,9 +220,20 @@
   // CARA MENAMBAH MEDIA BARU:
   // Cukup tambahkan baris baru di dalam array di bawah ini.
   // Setiap item WAJIB memiliki: url, judul, tempat, dan waktu.
+  // Untuk tautan berita, tambahkan properti: tipe: "berita", sumber: "Nama Media"
   // =====================================================================
   
   const daftarMedia = [
+    // --- DAFTAR TAUTAN BERITA ---
+    {
+      url: "https://www.indometro.id/2026/11/bapenda-tulungagung-tanamkan-budaya.html?m=1",
+      judul: "Bapenda Tulungagung Tanamkan Budaya Anti Korupsi",
+      tempat: "Bapenda Kabupaten Tulungagung",
+      waktu: "November 2026",
+      tipe: "berita",
+      sumber: "Indometro.id"
+    },
+
     // --- DAFTAR VIDEO YOUTUBE ---
     {
       url: "https://youtu.be/Q6qrqFhSx9U",
@@ -268,29 +336,31 @@
     daftarMedia.forEach((item, index) => {
       const ytID = getYouTubeID(item.url);
       const isVideo = ytID !== null;
+      const isBerita = item.tipe === "berita";
       
       const card = document.createElement('div');
       card.className = 'media-card';
-      card.dataset.type = isVideo ? 'video' : 'foto';
+      card.dataset.type = isVideo ? 'video' : (isBerita ? 'berita' : 'foto');
       card.style.animation = `fadeInUp 0.4s ease forwards`;
       card.style.animationDelay = `${index * 0.05}s`;
       
-      // Membangun HTML Info Overlay (Judul, Tempat, Waktu)
-      const infoHTML = `
-        <div class="media-info">
-          <h3>${item.judul}</h3>
-          <div class="meta-row">
-            <span class="icon">📍</span>
-            <span>${item.tempat}</span>
-          </div>
-          <div class="meta-row">
-            <span class="icon">📅</span>
-            <span>${item.waktu}</span>
-          </div>
-        </div>
-      `;
-      
-      if (isVideo) {
+      if (isBerita) {
+        // ===== JIKA MEDIA ADALAH TAUTAN BERITA =====
+        card.className = 'media-card news-card';
+        card.dataset.type = 'berita';
+        card.innerHTML = `
+          <div class="badge-type" style="color: #3b82f6;">🔗 BERITA</div>
+          <div class="news-icon">📰</div>
+          <div class="news-source">${item.sumber || 'Berita'}</div>
+          <div class="news-title">${item.judul}</div>
+          <div class="news-cta">Baca Selengkapnya →</div>
+        `;
+        // Klik → buka link di tab baru
+        card.addEventListener('click', () => {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+        });
+        
+      } else if (isVideo) {
         // JIKA MEDIA ADALAH VIDEO YOUTUBE
         const thumbnailUrl = `https://img.youtube.com/vi/${ytID}/maxresdefault.jpg`;
         
@@ -298,7 +368,11 @@
           <div class="badge-type" style="color: #ef4444;">▶ VIDEO</div>
           <img src="${thumbnailUrl}" class="media-thumb" alt="Thumbnail Video" loading="lazy" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${ytID}/hqdefault.jpg';">
           <div class="play-btn">▶</div>
-          ${infoHTML}
+          <div class="media-info">
+            <h3>${item.judul}</h3>
+            <div class="meta-row"><span class="icon">📍</span><span>${item.tempat}</span></div>
+            <div class="meta-row"><span class="icon">📅</span><span>${item.waktu}</span></div>
+          </div>
         `;
         
         // Saat diklik, ganti thumbnail dengan Iframe Video (Auto-play di halaman)
@@ -313,7 +387,11 @@
         card.innerHTML = `
           <div class="badge-type" style="color: #3b82f6;">📷 FOTO</div>
           <img src="${item.url}" class="media-thumb" alt="Foto Kegiatan" loading="lazy">
-          ${infoHTML}
+          <div class="media-info">
+            <h3>${item.judul}</h3>
+            <div class="meta-row"><span class="icon">📍</span><span>${item.tempat}</span></div>
+            <div class="meta-row"><span class="icon">📅</span><span>${item.waktu}</span></div>
+          </div>
         `;
         
         // Saat diklik, buka Lightbox (Zoom foto)
